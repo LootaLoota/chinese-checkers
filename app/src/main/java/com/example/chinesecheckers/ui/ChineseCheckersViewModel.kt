@@ -180,7 +180,7 @@ class ChineseCheckersViewModel(application: Application) : AndroidViewModel(appl
             if (idx == 0) {
                 PlayerSlot(color = color, seatType = SeatType.HUMAN, name = "You")
             } else {
-                PlayerSlot(color = color, seatType = SeatType.AI, name = "AI ${color.displayName()}")
+                PlayerSlot(color = color, seatType = SeatType.AI, name = "AI ${color.displayName}")
             }
         }
         _uiState.update { it.copy(aiDifficulty = difficulty) }
@@ -210,7 +210,7 @@ class ChineseCheckersViewModel(application: Application) : AndroidViewModel(appl
                 PlayerSlot(
                     color = color,
                     seatType = SeatType.AI,
-                    name = "AI ${color.displayName()}",
+                    name = "AI ${color.displayName}",
                     peerId = null,
                     isReady = true
                 )
@@ -260,7 +260,7 @@ class ChineseCheckersViewModel(application: Application) : AndroidViewModel(appl
                 PlayerSlot(
                     color = color,
                     seatType = SeatType.AI,
-                    name = "AI ${color.displayName()}",
+                    name = "AI ${color.displayName}",
                     peerId = null,
                     isReady = true
                 )
@@ -414,14 +414,14 @@ class ChineseCheckersViewModel(application: Application) : AndroidViewModel(appl
             if (slot.color == prompt.color) {
                 slot.copy(
                     seatType = SeatType.AI,
-                    name = "AI ${slot.color.displayName()}",
+                    name = "AI ${slot.color.displayName}",
                     peerId = null
                 )
             } else {
                 slot
             }
         }
-        val reason = "${prompt.playerName} disconnected. AI took over ${prompt.color.displayName()}."
+        val reason = "${prompt.playerName} disconnected. AI took over ${prompt.color.displayName}."
         _uiState.update {
             it.copy(
                 slots = updatedSlots,
@@ -561,7 +561,7 @@ class ChineseCheckersViewModel(application: Application) : AndroidViewModel(appl
                     slot
                 }
             }
-            banner = "${movedColor.displayName()} finished #$nextRank!"
+            banner = "${movedColor.displayName} finished #$nextRank!"
         }
 
         val unfinishedCount = updatedSlots.count { it.finishRank == null }
@@ -652,7 +652,7 @@ class ChineseCheckersViewModel(application: Application) : AndroidViewModel(appl
                 if (slot.peerId == peerId) {
                     slot.copy(
                         seatType = SeatType.AI,
-                        name = "AI ${slot.color.displayName()}",
+                        name = "AI ${slot.color.displayName}",
                         peerId = null,
                         isReady = true
                     )
@@ -766,7 +766,7 @@ class ChineseCheckersViewModel(application: Application) : AndroidViewModel(appl
                     val color = PlayerColor.entries.firstOrNull { it.name == message.colorName } ?: return
                     val updated = state.slots.map { slot ->
                         if (slot.color == color) {
-                            slot.copy(seatType = SeatType.AI, name = "AI ${color.displayName()}", peerId = null)
+                            slot.copy(seatType = SeatType.AI, name = "AI ${color.displayName}", peerId = null)
                         } else {
                             slot
                         }

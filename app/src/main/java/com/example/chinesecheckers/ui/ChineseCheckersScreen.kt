@@ -91,7 +91,7 @@ fun ChineseCheckersScreen(
             onDismissRequest = { viewModel.dismissDisconnectedPrompt() },
             title = { Text("Player Disconnected") },
             text = {
-                Text("${disconnected.playerName} (${disconnected.color.displayName()}) disconnected. Let an AI bot take over their seat?")
+                Text("${disconnected.playerName} (${disconnected.color.displayName}) disconnected. Let an AI bot take over their seat?")
             },
             confirmButton = {
                 Button(onClick = { viewModel.letAiTakeOverDisconnected() }) {
@@ -516,7 +516,7 @@ private fun LobbySeatsCard(slots: List<com.example.chinesecheckers.game.PlayerSl
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         ColorDot(slot.color)
-                        Text("${slot.color.displayName()}: ${slot.name}", fontSize = 14.sp)
+                        Text("${slot.color.displayName}: ${slot.name}", fontSize = 14.sp)
                     }
                     Text(
                         text = when {
@@ -573,7 +573,7 @@ private fun PlayingView(
                         val title = when {
                             state.isGameOver -> "Match Complete!"
                             state.isAiThinking -> "${turnSlot?.name ?: "AI"} thinking..."
-                            turnSlot != null -> "${turnSlot.color.displayName()}'s Turn (${turnSlot.name})"
+                            turnSlot != null -> "${turnSlot.color.displayName}'s Turn (${turnSlot.name})"
                             else -> "Chinese Checkers"
                         }
                         Text(
@@ -638,7 +638,7 @@ private fun PlayingView(
                             .padding(horizontal = 8.dp, vertical = 4.dp)
                     ) {
                         ColorDot(slot.color, sizeDp = 12)
-                        Text("#${slot.finishRank} ${slot.color.displayName()}", fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                        Text("#${slot.finishRank} ${slot.color.displayName}", fontSize = 12.sp, fontWeight = FontWeight.Medium)
                     }
                 }
             }
